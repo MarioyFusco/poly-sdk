@@ -956,3 +956,24 @@ import type {
 ## License
 
 MIT
+
+
+## Docker
+
+### Build the image
+```bash
+docker build -t MarioyFusco/poly-sdk:latest .
+```
+
+### Run locally
+```bash
+docker run -p 8080:8080 \
+  -e DATABASE_URL=jdbc:sqlite:/data/poly-sdk.db \
+  -v $(pwd)/data:/data \
+  MarioyFusco/poly-sdk:latest
+```
+
+### Docker Compose (includes Postgres)
+```bash
+docker-compose up -d
+```
